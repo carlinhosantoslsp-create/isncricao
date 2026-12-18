@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inscrição — Curso de Liturgia</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+    body { background: #f1f5f9; color: #1e293b; padding: 16px; }
+    .box { max-width: 520px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 22px; border: 1px solid #cbd5e1; }
+    h1 { font-size: 1.3rem; color: #1e3a8a; margin-bottom: 6px; }
+    p { font-size: 0.9rem; color: #64748b; margin-bottom: 16px; }
+    .field { margin-bottom: 12px; }
+    label { display: block; font-weight: 600; font-size: 0.88rem; margin-bottom: 5px; }
+    input, select { width: 100%; padding: 11px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+    .roles { display: flex; flex-direction: column; gap: 10px; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 14px; }
+    .check { display: flex; align-items: center; gap: 8px; font-weight: 500; cursor: pointer; }
+    .check input { width: 19px; height: 19px; }
+    #instrumento { display: none; margin-top: 8px; }
+    button { width: 100%; padding: 13px; border: none; border-radius: 8px; background: #15803d; color: #fff; font-size: 1rem; font-weight: 700; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Pré-Cadastro — Curso de Musicalizacão</h1>
+    <p>Preencha seus dados e envie no WhatsApp para confirmar sua inscrição.</p>
+
+    <form id="formInscricao">
+      <div class="field">
+        <label for="nome">Nome completo *</label>
+        <input type="text" id="nome" required placeholder="Ex: Maria José da Silva">
+      </div>
+      <div class="field">
+        <label for="fone">Fone / WhatsApp *</label>
+        <input type="tel" id="fone" required placeholder="(83) 99999-9999">
+      </div>
+      <div class="field">
+        <label for="comunidade">Comunidade *</label>
+        <input type="text" id="comunidade" required placeholder="Ex: Comunidade São José">
+      </div>
+
+      <div class="roles">
+        <label class="check"><input type="checkbox" id="chkInst"> Instrumentista</label>
+        <select id="instrumento">
+          <option value="">Escolha o instrumento...</option>
+          <option value="Teclado">Teclado</option>
+          <option value="Violão">Violão</option>
+          <option value="Teclado e Violão">Teclado e Violão</option>
+        </select>
+        <label class="check"><input type="checkbox" id="chkCantor"> Cantor(a)</label>
+      </div>
+
+      <button type="submit">Enviar inscrição no WhatsApp</button>
+    </form>
+  </div>
+
+  <script>
+    const SEU_WHATSAPP = '5583999999999'; // Troque pelo seu DDI + DDD + número
+
+    const chkInst = document.getElementById('chkInst');
+    const instrumento = document.getElementById('instrumento');
+    chkInst.addEventListener('change', () => {
+      instrumento.style.display = chkInst.checked ? 'block' : 'none';
+      instrumento.required = chkInst.checked;
+      if (!chkInst.checked) instrumento.value = '';
+    });
+
+    document.getElementById('formInscricao').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const funcoes = [];
+      if (chkInst.checked && instrumento.value) funcoes.push(`Instrumentista (${instrumento.value})`);
+      if (document.getElementById('chkCantor').checked) funcoes.push('Cantor(a)');
+      if (!funcoes.length) return alert('Marque Instrumentista ou Cantor(a).');
+
+      const msg = [
+        '*Solicitação de Cadastro — Curso de Liturgia*',
+        `*Nome:* ${document.getElementById('nome').value.trim()}`,
+        `*Fone:* ${document.getElementById('fone').value.trim()}`,
+        `*Comunidade:* ${document.getElementById('comunidade').value.trim()}`,
+        `*Funções:* ${funcoes.join(', ')}`
+      ].join('\n');
+
+      const url = `https://whatsapp.com{SEU_WHATSAPP}&text=${encodeURIComponent(msg)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    });
+  </script>
+</body>
+</html>
