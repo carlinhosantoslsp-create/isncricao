@@ -22,7 +22,7 @@
 </head>
 <body>
   <div class="box">
-    <h1>Pré-Cadastro — Curso de Musicalizacão</h1>
+    <h1>Pré-Cadastro — Curso de Liturgia</h1>
     <p>Preencha seus dados e envie no WhatsApp para confirmar sua inscrição.</p>
 
     <form id="formInscricao">
@@ -48,6 +48,7 @@
           <option value="Teclado e Violão">Teclado e Violão</option>
         </select>
         <label class="check"><input type="checkbox" id="chkCantor"> Cantor(a)</label>
+        <label class="check"><input type="checkbox" id="chkSalmista"> Salmista</label>
       </div>
 
       <button type="submit">Enviar inscrição no WhatsApp</button>
@@ -55,7 +56,7 @@
   </div>
 
   <script>
-    const SEU_WHATSAPP = '5583999504628'; // Troque pelo seu DDI + DDD + número
+    const SEU_WHATSAPP = '5583999504628'; // COLOQUE SEU NÚMERO AQUI (55 + DDD + NÚMERO)
 
     const chkInst = document.getElementById('chkInst');
     const instrumento = document.getElementById('instrumento');
@@ -68,21 +69,23 @@
     document.getElementById('formInscricao').addEventListener('submit', (e) => {
       e.preventDefault();
       const funcoes = [];
-      if (chkInst.checked && instrumento.value) funcoes.push(`Instrumentista (${instrumento.value})`);
+      if (chkInst.checked && instrumento.value) funcoes.push('Instrumentista (' + instrumento.value + ')');
       if (document.getElementById('chkCantor').checked) funcoes.push('Cantor(a)');
-      if (!funcoes.length) return alert('Marque Instrumentista ou Cantor(a).');
+      if (document.getElementById('chkSalmista').checked) funcoes.push('Salmista');
+      if (!funcoes.length) return alert('Marque Instrumentista, Cantor(a) ou Salmista.');
 
       const msg = [
         '*Solicitação de Cadastro — Curso de Liturgia*',
-        `*Nome:* ${document.getElementById('nome').value.trim()}`,
-        `*Fone:* ${document.getElementById('fone').value.trim()}`,
-        `*Comunidade:* ${document.getElementById('comunidade').value.trim()}`,
-        `*Funções:* ${funcoes.join(', ')}`
+        '*Nome:* ' + document.getElementById('nome').value.trim(),
+        '*Fone:* ' + document.getElementById('fone').value.trim(),
+        '*Comunidade:* ' + document.getElementById('comunidade').value.trim(),
+        '*Funções:* ' + funcoes.join(', ')
       ].join('\n');
 
-      const url = 'https://whatsapp.com' + SEU_WHATSAPP + '&text=' + encodeURIComponent(msg);
-      window.open(url, '_blank', 'noopener,noreferrer');
+      const dominio = 'https://wa' + '.me/';
+      window.location.href = dominio + SEU_WHATSAPP + '?text=' + encodeURIComponent(msg);
     });
   </script>
 </body>
 </html>
+
